@@ -1,30 +1,35 @@
-# Quiz Master 🧠
+# Quiz App
 
-An interactive and engaging mobile quiz application built with **Flutter**. This project goes beyond standard text questions by integrating multimedia elements and a tiered difficulty system to enhance user engagement.
+A small Flutter quiz game. You enter your name, pick
+a difficulty, answer ten multiple-choice questions against a timer, and see your
+score next to everyone who has played in the same session.
 
-## 📱 Project Overview
+## What it does
 
-This application serves as a scalable boilerplate for educational or trivia-based mobile apps. It manages the complete user flow from selecting a difficulty level to answering questions and reviewing final scores.
+- Four ways to play: Easy, Medium, Hard, or Mix. Mix gives you 3 random Easy,
+  3 random Medium and 4 random Hard questions. A Random button picks one of the
+  four for you.
+- Each question has a countdown: 12 seconds for Easy, 9 for Medium, 6 for Hard.
+  When it runs out, the quiz moves on to the next question.
+- A correct answer is worth 1, 2 or 3 points depending on its difficulty. The
+  screen shows how many you've got right and your total points as you go.
+- At the end, a scores screen lists every player's name and score from the
+  current session. "Play Again as Another User" starts over and keeps the list.
+- Back navigation is disabled during a quiz so you can't go back and change answers.
 
-## 🚀 Key Features
+The questions are simple general knowledge and math (capitals, arithmetic,
+basic derivatives and integrals), 10 per level.
 
-* **Adaptive Difficulty System:** A dedicated leveling mechanism allowing users to select their challenge tier (Beginner, Intermediate, Advanced) before starting.
-* **Multimedia Integration:** Unique capability to display video content within the app, enabling video-based questions or learning segments.
-* **Question Bank Management:** A centralized database module that efficiently handles question retrieval, answer validation, and randomization.
-* **Score Tracking:** Real-time score calculation and a dedicated results dashboard to provide immediate user feedback.
-* **Navigation Flow:** Seamless routing between the Start Screen, Quiz Interface, and Score Summary.
+## How it's built
 
-## 🏗 Architecture & Design
+Plain Flutter with StatefulWidgets and a `Timer` for the countdown. The questions
+are hard-coded in `lib/Questions_Database.dart`. Scores are passed between screens
+as a list and kept in memory only, so they're gone when you close the app.
 
-The application follows a **Screen-Based Architecture** to ensure clear navigation logic:
+## Running it
 
-* **Data Layer:** Encapsulates the quiz logic and data sources, separating the "Question Bank" from the UI.
-* **Presentation Layer:** Distinct UI screens for the Home, Game Loop, and Results, ensuring a clean separation of concerns.
-* **State Management:** Efficient handling of user progress, score accumulation, and quiz reset functionality.
+The entry point is `lib/Home_Page.dart` (there is no `lib/main.dart`), so pass it
+to `flutter run`:
 
-## 🛠 Tech Stack
-
-* **Framework:** Flutter
-* **Language:** Dart
-* **Media:** Video Player Integration
-* **Logic:** Custom Dart Data Structures
+    flutter pub get
+    flutter run -t lib/Home_Page.dart
